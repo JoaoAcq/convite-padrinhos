@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Temos um pedido especial para vocês! 💍">
+    <meta property="og:description" content="Toque aqui para abrir o convite.">
+    <meta property="og:image" content="img/fundoConvite.jpeg">
+    <title>Convite Especial - Padrinhos</title>
+    <!-- Importando fontes pixeladas para simular o estilo de Stardew Valley -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-wood: #7a4b2a;
+            --border-dark: #4a2b16;
+            --border-light: #b37b4b;
+            --parchment: #fceea7;
+            --parchment-dark: #e5c175;
+            --text-color: #5c3a21;
+            --btn-green: #4caf50;
+            --btn-green-shadow: #2e7d32;
+            --btn-red: #e53935;
+            --btn-red-shadow: #c62828;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'VT323', monospace;
+            background-color: #5c8d62;
+            /* Coloque o link ou caminho da sua imagem personalizada dentro do url('') abaixo */
+            background-image: url('img/fundoConvite.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .dialog-wrapper {
+            position: relative;
+            background-color: var(--border-light);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            max-width: 90%;
+            width: 500px; /* Reduzido de 600px */
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Borda externa escura */
+        .dialog-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -4px; bottom: -4px; left: -4px; right: -4px;
+            border: 4px solid var(--border-dark);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .dialog-content {
+            background-color: var(--parchment);
+            border: 4px solid var(--parchment-dark);
+            padding: 20px 15px; /* Reduzido de 30px 20px */
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(200, 150, 50, 0.2);
+        }
+
+        /* Enfeites nos cantos da caixa */
+        .corner {
+            position: absolute;
+            font-size: 24px;
+            line-height: 1;
+        }
+        .corner.top-left { top: 5px; left: 5px; }
+        .corner.top-right { top: 5px; right: 5px; }
+        .corner.bottom-left { bottom: 5px; left: 5px; }
+        .corner.bottom-right { bottom: 5px; right: 5px; }
+
+        .ribbon {
+            background-color: var(--parchment);
+            border: 4px solid var(--border-light);
+            padding: 5px 20px;
+            display: inline-block;
+            margin-top: -45px; /* Ajustado para a nova proporção */
+            margin-bottom: 10px;
+            font-size: 28px; /* Reduzido de 32px */
+            box-shadow: 2px 4px 0 rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Simulação da fonte colorida do jogo */
+        .ribbon span { text-shadow: 2px 2px 0px rgba(0,0,0,0.3); }
+        .c-red { color: #e93d3d; }
+        .c-org { color: #f29a2e; }
+        .c-yel { color: #f2d32e; }
+        .c-grn { color: #57cc33; }
+        .c-blu { color: #33b5cc; }
+        .c-pur { color: #a833cc; }
+
+        h2 {
+            color: var(--text-color);
+            font-size: 30px; /* Reduzido de 36px */
+            margin: 10px 0;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: var(--text-color);
+            font-size: 22px; /* Reduzido de 26px */
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .question {
+            font-size: 28px; /* Reduzido de 34px */
+            font-weight: bold;
+            color: #4a2b16;
+            margin: 25px 0;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            min-height: 60px; /* Para manter a altura quando o botão Não sair do fluxo */
+        }
+
+        .btn {
+            font-family: 'VT323', monospace;
+            font-size: 32px;
+            padding: 14px 34px;
+            border: 4px solid #111;
+            cursor: pointer;
+            color: white;
+            text-shadow: 2px 2px 0px #111;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 4px; /* Leve arredondamento pixelado */
+        }
+
+        .btn:active {
+            transform: scale(0.95) translateY(4px);
+            box-shadow: none !important;
+        }
+
+        .btn-sim {
+            background-color: var(--btn-green);
+            box-shadow: inset -4px -4px 0px var(--btn-green-shadow), 4px 4px 0px rgba(0,0,0,0.4);
+        }
+
+        .btn-nao {
+            background-color: var(--btn-red);
+            box-shadow: inset -4px -4px 0px var(--btn-red-shadow), 4px 4px 0px rgba(0,0,0,0.4);
+            z-index: 100; /* Garante que fique acima de tudo quando flutuar */
+        }
+
+        .heart {
+            color: #ff5252;
+            font-size: 24px;
+            text-shadow: 1px 1px 0px #111;
+        }
+
+        #fireworks-icon {
+            font-size: 40px;
+            margin: -10px 0;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+        }
+
+        /* Telas menores */
+        @media (max-width: 600px) {
+            .ribbon { font-size: 24px; }
+            h2 { font-size: 28px; }
+            p { font-size: 22px; }
+            .question { font-size: 28px; }
+            .btn { font-size: 24px; padding: 8px 20px; }
+        }
+        #intro{
+            position:fixed;
+            inset:0;
+            background:#5c8d62;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            z-index:9999;
+        }
+
+        .letter{
+            background:#fceea7;
+            border:6px solid #7a4b2a;
+            padding:40px;
+            text-align:center;
+            font-size:28px;
+            box-shadow:8px 8px 0 #4a2b16;
+        }
+
+        #abrirConvite{
+            font-family:'VT323';
+            font-size:30px;
+            padding:10px 30px;
+            margin-top:20px;
+            background:#4caf50;
+            color:white;
+            border:4px solid black;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="intro">
+    <div class="letter">
+        <h1>📜 Uma carta chegou!</h1>
+        <p>Abra para ver um convite especial...</p>
+        <button id="abrirConvite">Abrir Carta</button>
+    </div>
+    </div>
+
+    <div class="dialog-wrapper">
+        <div class="dialog-content">
+            <!-- Enfeites de canto -->
+            <div class="corner top-left">🌹</div>
+            <div class="corner top-right">🌹</div>
+            <div class="corner bottom-left">🍁</div>
+            <div class="corner bottom-right">🍁</div>
+
+            <div class="ribbon">
+                <!-- Título colorido característico -->
+                <span class="c-red">I</span><span class="c-org">S</span><span class="c-yel">A</span><span class="c-grn">B</span><span class="c-blu">E</span><span class="c-pur">L</span><span class="c-red">L</span><span class="c-org">A</span>
+                <span class="c-yel">&amp;</span>
+                <span class="c-grn">J</span><span class="c-blu">O</span><span class="c-pur">Ã</span><span class="c-red">O</span><span> </span>
+                <span class="c-org">V</span><span class="c-yel">I</span><span class="c-grn">T</span><span class="c-blu">O</span><span class="c-pur">R</span>
+            </div>
+
+            <h2>PEDIDO ESPECIAL!</h2>
+            
+            <p>
+                Ao(s) nosso(s) querido(s) amigo(s),<br>
+                Estamos imensamente felizes em convidá-los<br>
+                para o nosso grande dia! Gostaríamos que<br>
+                vocês fossem nossos padrinhos!<br>
+                Aceitam este papel especial?
+            </p>
+
+            <div id="fireworks-icon">🎇</div>
+
+            <div class="question" id="texto-pergunta">
+                Desejam ser nossos padrinhos?
+            </div>
+
+            <div class="buttons-container">
+                <button class="btn btn-sim" id="btn-sim">
+                    <span class="heart">❤</span> SIM
+                </button>
+                <button class="btn btn-nao" id="btn-nao">
+                    NÃO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de confetes/fogos de artifício -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        const btnNao = document.getElementById('btn-nao');
+        const btnSim = document.getElementById('btn-sim');
+        const textoPergunta = document.getElementById('texto-pergunta');
+
+        // O botão "NÃO" muda de lugar ao ser clicado
+        btnNao.addEventListener('click', () => {
+            // Pega as dimensões da janela e do botão
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = btnNao.offsetWidth;
+            const btnHeight = btnNao.offsetHeight;
+
+            // Calcula posições aleatórias garantindo que fique dentro da tela
+            const randomX = Math.floor(Math.random() * (windowWidth - btnWidth));
+            const randomY = Math.floor(Math.random() * (windowHeight - btnHeight));
+
+            // Muda o botão para posição fixa e aplica as novas coordenadas
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = `${randomX}px`;
+            btnNao.style.top = `${randomY}px`;
+            
+            // Remove o efeito de sombra para não travar visualmente
+            btnNao.style.boxShadow = "inset -4px -4px 0px var(--btn-red-shadow)";
+        });
+
+        // Ação ao clicar em "SIM"
+        btnSim.addEventListener('click', () => {
+            // Muda o texto da pergunta
+            textoPergunta.innerHTML = "Sabíamos que vocês diriam SIM! ❤️";
+            textoPergunta.style.color = "#2e7d32";
+            
+            // Esconde o botão não e expande o sim
+            btnNao.style.display = 'none';
+            btnSim.style.pointerEvents = 'none'; // Desabilita novos cliques
+            btnSim.innerHTML = "✨ Padrinhos Oficiais! ✨";
+
+            // Dispara os fogos de artifício (Confetti)
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Fogos saindo de lugares aleatórios
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ff0000', '#ffd700', '#ff8c00', '#ff1493']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#00ff00', '#00ffff', '#1e90ff', '#ff00ff']
+                }));
+            }, 250);
+
+            for (let i = 0; i < 20; i++) {
+            const heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.style.position = "fixed";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.bottom = "-20px";
+            heart.style.fontSize = "24px";
+            heart.style.animation = "floatUp 3s linear forwards";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+            }
+        });
+        const intro = document.getElementById("intro");
+        const abrir = document.getElementById("abrirConvite");
+
+        abrir.addEventListener("click",()=>{
+            intro.style.opacity="0";
+            intro.style.transition="1s";
+
+            setTimeout(()=>{
+                intro.remove();
+            },1000);
+        });
+    </script>
+    <script>
+        const music = document.getElementById("bg-music");
+
+        function playMusic() {
+            music.volume = 0.4;
+            music.play().catch(() => {
+                // se o navegador bloquear autoplay
+                document.body.addEventListener("click", () => {
+                    music.play();
+                }, { once: true });
+            });
+        }
+        window.addEventListener("load", playMusic);
+    </script>
+    <audio id="bg-music" loop>
+    <source src="audio/stardew-theme.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
